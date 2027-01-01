@@ -17,9 +17,9 @@ window.addEventListener('message', event => {
   }
 });
 const labels = {
-  compile: ['maptrace.ts','hil',"See how Caldril reads the code"],
-  verify: ['maptrace.rmod','verifier','See what the virtual machine checks'],
-  host: ['caldril-run','execution','Replay all 443 steps']
+  compile: ['maptrace.ts','hil',"See how the compiler reads this program"],
+  verify: ['maptrace.rmod','verifier','See how Caldril checks each instruction'],
+  host: ['caldril-run','execution','Replay all 443 steps in Explorer']
 };
 const stages = document.querySelectorAll('[data-stage]');
 const link = document.querySelector('#inspect-link');

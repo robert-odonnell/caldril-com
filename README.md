@@ -4,6 +4,12 @@
 
 The [durable execution overview](https://caldril.com/#durable) links to the .NET approval example on Caldril.dev. The browser host runs the interactive TypeScript example. When updating the release, match `version` in `scripts/build.mjs` to the public NuGet release and the developer site. The homepage is the only canonical page in `/sitemap.xml`.
 
+## Check the wording
+
+Use [ISO 24495-1:2023](https://www.iso.org/standard/78907.html) as a plain-language guide. Write for someone deciding whether Caldril fits their app. Explain what the app controls before introducing terms such as *host* and *grant*.
+
+Ask a first-time visitor to run the discount rule, find the permission for reading a file and explain where the approval example runs. Watch for steps they miss or words they have to look up. Revise those passages and try the tasks again on a phone and a desktop.
+
 ## Local development
 
 Use Node 24 and npm.
