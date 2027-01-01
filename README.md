@@ -2,6 +2,8 @@
 
 [Caldril.com](https://caldril.com) introduces the [Caldril TypeScript compiler and runtime](https://github.com/robert-odonnell/caldril-system). The [capabilities and grants overview](https://caldril.com/#grants) links to the [hosting guide and command builder](https://caldril.dev/hosting). It serves static HTML with locally hosted fonts and artwork. The live playground is served by [Caldril.dev](https://github.com/robert-odonnell/caldril-dev) at `/embed`. The parent accepts height updates only from the configured frame and origin.
 
+The [durable execution overview](https://caldril.com/#durable) links to the .NET approval example on Caldril.dev. The browser host runs the interactive TypeScript example. When updating the release, match `version` in `scripts/build.mjs` to the public NuGet release and the developer site. The homepage is the only canonical page in `/sitemap.xml`.
+
 ## Local development
 
 Use Node 24 and npm.

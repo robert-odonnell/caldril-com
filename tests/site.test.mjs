@@ -11,6 +11,7 @@ const config=JSON.parse(await read('staticwebapp.config.json'));
 const exists=path=>stat(join('dist',path)).then(s=>s.isFile()).catch(()=>false);
 test('search entry points are canonical and readable as plain HTML',async()=>{
   assert.ok(links.length>0);
+  assert.equal(new Set(links.map(link=>link.href)).size,links.length);
   assert.ok(robots.includes(links[0].origin+'/sitemap.xml'));
   const titles=new Set();
   for(const url of links) {
@@ -44,4 +45,18 @@ test('static resources, links and HTML anchors resolve',async()=>{
   }
   assert.equal(config.responseOverrides['404'].statusCode,404);
   assert.ok(config.globalHeaders['Content-Security-Policy']);
+});
+
+test('the homepage points to the SDK, package selector and durable example for this release',async()=>{
+  const page=await read('index.html');
+  const metadata=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const release=metadata['@graph'].find(item=>item['@type']==='SoftwareSourceCode').version;
+  assert.match(release,/^\d+\.\d+\.\d+(?:-[\w.]+)?$/);
+  assert.ok(page.includes('Caldril '+release+' on NuGet'));
+  assert.ok(page.includes('href="https://www.nuget.org/packages/Caldril/'+release+'"'));
+  const browserHost=new URL(page.match(/id="lab" src="([^"]+)"/)[1]);
+  for(const path of ['/embedding','/embedding#packages','/durable#approval','/durable#replies']){
+    assert.ok(page.includes('href="'+browserHost.origin+path+'"'),path);
+  }
+  assert.deepEqual(links.map(url=>url.href),['https://caldril.com/']);
 });
