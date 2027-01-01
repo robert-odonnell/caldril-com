@@ -1,6 +1,6 @@
 # Caldril.com
 
-[Caldril.com](https://caldril.com) introduces the [Caldril TypeScript compiler and runtime](https://github.com/robert-odonnell/caldril-system). It serves static HTML with locally hosted fonts and artwork. The live playground is served by [Caldril.dev](https://github.com/robert-odonnell/caldril-dev) at `/embed`. The parent accepts height updates only from the configured frame and origin.
+[Caldril.com](https://caldril.com) introduces the [Caldril TypeScript compiler and runtime](https://github.com/robert-odonnell/caldril-system). The [capabilities and grants overview](https://caldril.com/#grants) links to the [hosting guide and command builder](https://caldril.dev/hosting). It serves static HTML with locally hosted fonts and artwork. The live playground is served by [Caldril.dev](https://github.com/robert-odonnell/caldril-dev) at `/embed`. The parent accepts height updates only from the configured frame and origin.
 
 ## Local development
 

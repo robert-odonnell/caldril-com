@@ -7,10 +7,11 @@
   <meta name="description" content="Run TypeScript from users and AI agents in your app. Set permissions and instruction limits with Caldril. Try the compiler in your browser.">
   <meta name="theme-color" content="#080d10">
   <link rel="canonical" href="https://caldril.com/">
-  <meta property="og:type" content="website"><meta property="og:title" content="Caldril — Run TypeScript in your app">
+  <meta property="og:type" content="website"><meta property="og:title" content="Caldril. Guest code. House rules.">
   <meta property="og:description" content="Choose what each program can do. Try the Caldril compiler and virtual machine in your browser.">
   <meta property="og:url" content="https://caldril.com/"><meta property="og:image" content="https://caldril.com/share.png">
   <meta property="og:site_name" content="Caldril">
+  <meta property="og:image:alt" content="Caldril. Guest code. House rules. Three layers of the Caldril runtime.">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
@@ -36,7 +37,7 @@
   <nav class="wrap" aria-label="Main">
     <a class="brand" href="/" aria-label="Caldril home">@mark Caldril</a>
     <div id="navigation" class="navlinks">
-      <a href="#playground">Playground</a><a href="#how">How it works</a>
+      <a href="#playground">Playground</a><a href="#how">How it works</a><a href="#grants">Grants</a>
       <a href="@dev/guide">Docs @i(ArrowUpRight)</a><a href="@dev/explorer#execution">Explorer @i(ArrowUpRight)</a>
     </div>
     <div class="actions">
@@ -50,9 +51,9 @@
   <section class="hero">
     <div class="wrap intro">
       <div class="pitch">
-        <div class="eyebrow"><i class="signal"></i> Open-source compiler and runtime</div>
-        <h1>Run TypeScript <br><span>in your app.</span></h1>
-        <p>Let users and AI agents write code for your app. With Caldril, you choose which services each program can use and how much work it can do.</p>
+        <div class="eyebrow"><i class="signal"></i> Open-source TypeScript runtime</div>
+        <h1>Caldril. <br>Guest code. <br><span>House rules.</span></h1>
+        <p>Run TypeScript from users and AI agents in your app. You choose which services each program can use and how much work it can do.</p>
         <div class="buttons">
           <a class="button primary" href="#playground">@i(Play) Try the playground</a>
           <a class="button" href="@dev/guide">Read the docs @i(ArrowUpRight)</a>
@@ -142,9 +143,32 @@ counts.<i>set</i>(<s>"north"</s>, <strong>12</strong>);
     </div>
   </div></section>
 
+  <section class="wrap section permissions" id="grants">
+    <div class="titleline">
+      <div><div class="eyebrow">@i(SlidersHorizontal) Capabilities and grants</div>
+        <h2>What can a program do?</h2></div>
+      <a class="text-link" href="@dev/hosting#grants">Choose grants for a run @i(ArrowUpRight)</a>
+    </div>
+    <p class="lede">A grant gives a program permission to use a specific capability. In the playground, you can grant console output. In your own app, you can choose from the full list or add a service of your own.</p>
+    <div class="capabilities">
+      <a href="@dev/hosting#console">@i(SquareTerminal)<div><h3>Console</h3><p>Read input or print a message.</p><code>console:read</code> <code>console:write</code></div></a>
+      <a href="@dev/hosting#fs">@i(FolderOpen)<div><h3>Files</h3><p>Read a file, write one or append to it.</p><code>fs:read</code> <code>fs:write</code></div></a>
+      <a href="@dev/hosting#clock">@i(Clock)<div><h3>Clock</h3><p>Read the time or wait for a timer.</p><code>clock:invoke</code></div></a>
+      <a href="@dev/hosting#args">@i(Braces)<div><h3>Arguments</h3><p>Read arguments you pass to the program.</p><code>args:invoke</code></div></a>
+      <a href="@dev/hosting#spawn">@i(GitFork)<div><h3>Spawn</h3><p>Start another instance with its own memory.</p><code>spawn:invoke</code></div></a>
+      <a href="@dev/hosting#services">@i(Plug)<div><h3>Host-defined services</h3><p>Register your own operations and grant access to them.</p><span>See a custom service @i(ArrowUpRight)</span></div></a>
+    </div>
+    <p class="delegate">Use <code>delegate</code> to let a program pass a service right to a child. <a href="@dev/hosting#delegation">How delegation works @i(ArrowUpRight)</a></p>
+  </section>
+
   <section class="wrap section explore">
     <div><div class="eyebrow">@i(Route) Developer guides</div><h2>Try Caldril on your own project</h2>
-      <p class="lede">Build the tools, run a query or follow a program as it runs.</p></div>
+      <p class="lede">Build the tools, run a query or follow a program as it runs.</p>
+      <div class="advanced-paths"><h3>Advanced topics</h3>
+        <a href="@dev/hosting#providers">Providers @i(ArrowUpRight)</a>
+        <a href="@dev/hosting#services">Services @i(ArrowUpRight)</a>
+        <a href="@dev/hosting#natives">Natives @i(ArrowUpRight)</a>
+      </div></div>
     <div class="pathways">
       <a href="@dev/guide#install">@i(Download)<div><h3>Build Caldril</h3><p>Run your first program on Windows or Linux.</p></div>@i(ArrowUpRight)</a>
       <a href="@dev/knowledge">@i(Workflow)<div><h3>Find rules with no linked test</h3><p>Try a TypeScript query, then let a coding agent run it on a local server.</p></div>@i(ArrowUpRight)</a>
